@@ -1,3 +1,10 @@
-# Deployment, validation and troubleshooting documentation
+# Design guides
 
-Store reusable, sanitized resources here. Include purpose, prerequisites, permissions, validation and rollback where relevant. Check official guidance: https://learn.microsoft.com/intune/.
+> Designs for devices the company does not own.
+
+| Document | Use it for |
+|---|---|
+| [BYOD app protection](byod-app-protection.md) | Access without enrollment |
+| [Mobile threat defense](mobile-threat-defense.md) | Phone risk without enrollment |
+
+[Repository home](../README.md)
