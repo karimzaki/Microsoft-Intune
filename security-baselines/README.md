@@ -1,6 +1,6 @@
-# Project: 31 recommendations, six profiles
+# Harden Windows without breaking applications
 
-Microsoft Defender gave us a list of 31 security settings that were missing on Windows computers. The easy way is to put all 31 in one policy. If an application then stops working, you do not know which of the 31 settings caused it. So I divided them into six groups, by the kind of problem each could cause. This guide shows the groups, the order, and how to test them.
+Microsoft Defender gives you a list of security settings that are missing on your Windows computers. The easy way is to put all of them in one policy. If an application then stops working, you do not know which setting caused it. The better way is to make a few small policies, grouped by the kind of problem each can cause. This guide shows the groups, the order, and how to test them.
 
 <details>
 <summary><b>Words used on this page</b></summary>
@@ -12,24 +12,22 @@ Microsoft Defender gave us a list of 31 security settings that were missing on W
 
 </details>
 
-<img src="../visuals/09-31-settings.png" alt="31 settings in six groups by risk" width="560">
+<img src="../visuals/09-settings-by-risk.png" alt="Six groups of settings, by risk" width="560">
 
-## The situation
+## Six groups
 
-Defender Vulnerability Management returned 31 configuration recommendations for Windows devices. A single profile would have been quick to build and impossible to troubleshoot. I grouped the settings by *what breaks if I am wrong*.
+Group the settings by one question: *what breaks if I am wrong?*
 
-## The six profiles
+| Group | Examples | Breakage risk | Test these first |
+|---|---|---|---|
+| Browser | Password manager, background apps | Low | Shared devices |
+| Office | Macro or add-in control | Medium | Finance workbooks |
+| Firewall | All profiles on, inbound blocked by default | Medium | Peer-to-peer and vendor tools |
+| Identity and credentials | Credential Guard, cached logons, lock screen | Medium | Smart cards, VPN, old drivers |
+| Network and protocol | SMB signing, LLMNR, NTLM level, insecure guest logon | High | Old storage, scanners, legacy apps |
+| Windows OS and remote management | WinRM basic authentication, RDP security, autoplay | High | Admin tools, scripts, monitoring agents |
 
-| Profile | Settings | Examples | Breakage risk | Pilot focus |
-|---|---|---|---|---|
-| Network and protocol | 11 | SMB signing, LLMNR, NTLM level, insecure guest logon | High | Old storage, scanners, legacy apps |
-| Windows OS and remote management | 8 | WinRM basic authentication, RDP security, autoplay | High | Admin tools, scripts, monitoring agents |
-| Firewall | 5 | All profiles on, inbound blocked by default | Medium | Peer-to-peer and vendor tools |
-| Identity and credentials | 4 | Credential Guard, cached logons, lock screen | Medium | Smart cards, VPN, old drivers |
-| Browser | 2 | Password manager, background apps | Low | Shared devices |
-| Office | 1 | Macro or add-in control | Medium | Finance workbooks |
-
-Counts describe the project. Your tenant will return a different set.
+Start with the low risk group and finish with the high risk groups.
 
 ## Method
 
