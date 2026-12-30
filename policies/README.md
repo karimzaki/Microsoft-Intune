@@ -1,6 +1,19 @@
 # Policy standard
 
-> If the name does not say who, what and how risky, rename it.
+> Naming and working rules for device policies.
+
+## In plain words
+
+When many people create policies, names become unclear and settings conflict. This page gives a simple naming pattern and seven rules that keep device policies easy to understand.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+
+</details>
 
 ## Naming
 

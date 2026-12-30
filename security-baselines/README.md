@@ -1,6 +1,22 @@
 # Project: 31 recommendations, six profiles
 
-> Do not deploy a list. Deploy a decision.
+> How 31 missing security settings became six safe policies.
+
+## In plain words
+
+Microsoft Defender gave us a list of 31 security settings that were missing on Windows computers. The easy way is to put all 31 in one policy. If an application then stops working, you do not know which of the 31 settings caused it. So I divided them into six groups, by the kind of problem each could cause. This guide shows the groups, the order, and how to test them.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| NTLM | Old Windows sign-in method that attackers can misuse |
+| Credential Guard | Windows feature that protects passwords in memory |
+
+</details>
+
+<img src="../visuals/09-31-settings.png" alt="31 settings in six groups by risk" width="560">
 
 ## The situation
 

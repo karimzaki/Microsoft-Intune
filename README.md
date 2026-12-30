@@ -1,8 +1,8 @@
 # Microsoft Intune: from recommendation to enforced setting
 
-> A green policy report means the policy arrived. It does not mean the device is safe.
+> Secure company computers and private phones, one tested step at a time.
 
-Endpoint teams often receive a list of security recommendations and turn it into one large policy. The first application that breaks then blocks the whole list. This repository shows how I split that work: small profiles, clear pilots, remediations with version logic, and a personal device design that does not need enrollment.
+Microsoft Intune sends security settings to computers and phones. The difficult part is to improve security without breaking the applications people need. This repository shows how I group settings, test them on a few devices, fix common problems with small scripts, and protect company data on private devices.
 
 ## Start here
 

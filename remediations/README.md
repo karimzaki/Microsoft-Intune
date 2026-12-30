@@ -1,6 +1,10 @@
 # Remediations
 
-> Exit 1 means "act". Exit 0 means "healthy". Everything else is noise.
+> Three small script pairs that find a problem on a computer and fix it.
+
+## In plain words
+
+A remediation is a pair of small scripts that Intune runs on each computer. The first script checks for a problem. If it finds one, the second script fixes it. This page has three pairs: an old antivirus version, the personal version of Teams, and old Python installations.
 
 | Package | Context | Purpose |
 |---|---|---|

@@ -1,6 +1,21 @@
 # BYOD without enrollment
 
-> Protect the company data, not the family laptop.
+> Protect company data on a private device without taking control of the device.
+
+## In plain words
+
+BYOD means that people use their own phone or laptop for work. The company must protect its data, but it should not control a private device. Intune can protect only the work apps and the work browser profile. This guide explains the design, the message that worries users, and how to test it.
+
+<details>
+<summary><b>Words used on this page</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Conditional Access | Rules in Entra ID that decide who can sign in, from where and with what proof |
+| BYOD | Bring your own device: private devices used for work |
+| MDM | Mobile device management: full control of a device |
+
+</details>
 
 ## The problem
 

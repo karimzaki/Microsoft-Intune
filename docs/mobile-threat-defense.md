@@ -1,6 +1,10 @@
 # Mobile threat defense for unenrolled phones
 
-> A protected app on a compromised phone is still on a compromised phone.
+> Block company apps when a private phone is not safe.
+
+## In plain words
+
+A private phone can have a harmful app or connect to a dangerous network. Microsoft Defender can see this and tell Intune. Intune then blocks the company apps on that phone until it is safe. The phone does not need to be enrolled. This guide gives the setup order and the settings people often miss.
 
 ## Goal
 
