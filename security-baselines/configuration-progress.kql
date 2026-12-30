@@ -1,0 +1,20 @@
+// configuration-progress | XDR | DeviceTvmSecureConfigurationAssessment, DeviceTvmSecureConfigurationAssessmentKB, DeviceInfo
+// Purpose: Ranks failing security configurations and shows progress by operating system.
+// Note: Run weekly and keep the result. The table holds current state, not history.
+// Note: Impact is a Microsoft score. Combine it with breakage risk before choosing order.
+// Leave out devices that are retired, excluded or not reporting. They make the percentage look worse than it is.
+let Active = DeviceInfo
+    | where Timestamp > ago(7d)
+    | summarize arg_max(Timestamp, OnboardingStatus, IsExcluded) by DeviceId
+    | where OnboardingStatus == "Onboarded" and IsExcluded != true
+    | project DeviceId;
+DeviceTvmSecureConfigurationAssessment
+| where IsApplicable == true and OSPlatform startswith "Windows"
+| join kind=inner Active on DeviceId
+// Applicable is the number of devices where the setting makes sense.
+| summarize Applicable=dcount(DeviceId), Failing=dcountif(DeviceId, IsCompliant == false), Sample=make_set_if(DeviceName, IsCompliant == false, 10) by ConfigurationId, OSPlatform
+| extend PercentCompliant = round(100.0 * (Applicable - Failing) / Applicable, 1)
+// The assessment table has only an ID. The KB table has the readable name and impact.
+| join kind=leftouter (DeviceTvmSecureConfigurationAssessmentKB | project ConfigurationId, ConfigurationName, ConfigurationCategory, ConfigurationImpact) on ConfigurationId
+| project ConfigurationId, ConfigurationName, ConfigurationCategory, ConfigurationImpact, OSPlatform, Applicable, Failing, PercentCompliant, Sample
+| order by ConfigurationImpact desc, Failing desc

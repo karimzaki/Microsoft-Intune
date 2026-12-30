@@ -1,20 +1,42 @@
 # Microsoft Intune
 
-Private Microsoft security engineering knowledge repository for reusable, sanitized resources.
+Microsoft Intune sends security settings to computers and phones. The difficult part is to improve security without breaking the applications people need. This repository shows how I group settings, test them on a few devices, fix common problems with small scripts, and protect company data on private devices.
 
-## Repository structure
+## Where to start
 
-| Directory | Purpose |
+1. Turn findings into profiles with the [hardening project](security-baselines/README.md).
+2. Pick a [remediation](remediations/README.md) and test it on one device.
+3. For personal devices, read the [BYOD design](docs/byod-app-protection.md), then add [mobile threat defense](docs/mobile-threat-defense.md).
+
+## Contents
+
+| Area | What is there |
 |---|---|
-| [policies/](policies/) | Sanitized configuration and compliance policy JSON |
-| [remediations/](remediations/) | Detection and remediation script pairs |
-| [security-baselines/](security-baselines/) | Endpoint security baselines and exception templates |
-| [docs/](docs/) | Deployment, validation and troubleshooting documentation |
+| [Hardening project](security-baselines/README.md) | 31 recommendations reduced to six profiles, with pilot risk |
+| [Rollout query](security-baselines/configuration-progress.kql) | Measures the result on the device, not in the policy report |
+| [Remediations](remediations/README.md) | Three detection and remediation pairs |
+| [BYOD app protection](docs/byod-app-protection.md) | Windows and mobile access without enrollment |
+| [Mobile threat defense](docs/mobile-threat-defense.md) | Defender signal for unenrolled phones |
+| [Policy standard](policies/README.md) | Naming, assignment and conflict rules |
 
-## Contribution and security standards
+## Before you use it
 
-- Never commit credentials, secrets, personal data, customer names or live tenant identifiers.
-- Use sanitized samples and document prerequisites, permissions, supported versions and expected results.
-- Test changes in a non-production environment; document validation, exceptions and rollback where applicable.
-- Review changes and verify product guidance against [Microsoft Learn](https://learn.microsoft.com/intune/).
-- Treat examples as draft until tested and approved for deployment.
+Replace the values in `<ANGLE_BRACKETS>` with your own and try everything in a test environment first. The queries are checked with Microsoft's KQL parser and the scripts with the PowerShell parser (December 2026), but they have not been run in your tenant.
+
+The cases come from real work. Names, addresses, dates and other details that could identify an organization are removed. I also check designs against the Well-Architected Framework, the Cloud Adoption Framework, Zero Trust and the Microsoft cloud security benchmark; [Security-Architecture](https://github.com/karimzaki/Security-Architecture) explains how.
+
+## My other repositories
+
+| Repository | Subject |
+|---|---|
+| [isoc](https://github.com/karimzaki/isoc) | SOC runbooks, hunting and anonymized cases |
+| [Microsoft-Entra-ID](https://github.com/karimzaki/Microsoft-Entra-ID) | Identity, Conditional Access and privileged roles |
+| [Active-Directory](https://github.com/karimzaki/Active-Directory) | AD hardening and domain controller modernization |
+| [Microsoft-Sentinel](https://github.com/karimzaki/Microsoft-Sentinel) | Analytics rules, cost and coverage |
+| [Microsoft-Defender-XDR](https://github.com/karimzaki/Microsoft-Defender-XDR) | Exposure, custom detections and XDR operations |
+| [Microsoft-Purview](https://github.com/karimzaki/Microsoft-Purview) | Labels, DLP and Endpoint DLP |
+| [exchangeonline](https://github.com/karimzaki/exchangeonline) | Mail security and migrations |
+| [Security-Automation](https://github.com/karimzaki/Security-Automation) | Safe automation patterns and scripts |
+| [Security-Architecture](https://github.com/karimzaki/Security-Architecture) | Framework model, decisions and field lessons |
+
+Karim Zaki, Microsoft security architect. These are my own views. Corrections are welcome: open an issue.
