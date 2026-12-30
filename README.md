@@ -2,6 +2,13 @@
 
 Microsoft Intune sends security settings to computers and phones. The difficult part is to improve security without breaking the applications people need. This repository shows how I group settings, test them on a few devices, fix common problems with small scripts, and protect company data on private devices.
 
+## Portfolio and publishing
+
+- [Project and concept showcase](portfolio/README.md) — curated project briefs, WordPress article outlines and LinkedIn descriptions.
+- [Master portfolio catalog](https://github.com/karimzaki/Security-Architecture/blob/main/portfolio/catalog.md) — cross-repository project index and publication workflow.
+
+Technical resources remain the source of truth. Portfolio entries are drafts for review, not claims of public release or production validation.
+
 ## Where to start
 
 1. Turn findings into profiles with the [hardening project](security-baselines/README.md).
